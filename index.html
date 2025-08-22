@@ -8,74 +8,40 @@
     <style>
         /* Custom font */
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
-        body {
-            font-family: 'Inter', sans-serif;
-        }
-        /* Style for the modal backdrop */
-        .modal-backdrop {
-            background-color: rgba(0, 0, 0, 0.5);
-        }
-        /* Custom scrollbar for better aesthetics */
-        ::-webkit-scrollbar {
-            width: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #f1f1f1;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #888;
-            border-radius: 4px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #555;
-        }
-        /* Removing default border from table cells for a cleaner look */
-        #cases-table-body td {
-            border-top: none;
-        }
-        /* Adding a border to the row itself to create the card effect */
-        #cases-table-body tr.case-row {
-            border-bottom: 1px solid #e5e7eb;
-        }
-        #cases-table-body tr.date-header-row td {
-            border-bottom: 2px solid #d1d5db;
-        }
-
+        body { font-family: 'Inter', sans-serif; }
+        .modal-backdrop { background-color: rgba(0, 0, 0, 0.5); }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #888; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #555; }
+        #cases-table-body td { border-top: none; }
+        #cases-table-body tr.case-row { border-bottom: 1px solid #e5e7eb; }
+        #cases-table-body tr.date-header-row td { border-bottom: 2px solid #d1d5db; }
     </style>
 </head>
 <body class="bg-gray-50 text-gray-800">
 
     <div id="login-page" class="flex items-center justify-center min-h-screen bg-gray-100">
         <div class="w-full max-w-md p-8 space-y-6 bg-white rounded-lg shadow-md">
-            <div>
-                <h2 class="text-3xl font-extrabold text-center text-gray-900">
-                    Sign in to your account
-                </h2>
-            </div>
+            <div><h2 class="text-3xl font-extrabold text-center text-gray-900">Sign in to your account</h2></div>
             <form id="login-form" class="space-y-6">
                 <div>
                     <label for="username" class="block text-sm font-medium text-gray-700">Username</label>
                     <div class="mt-1">
-                        <select id="username" name="username" required
-                            class="block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
-                            <option value="" disabled selected>Select your name</option>
-                            </select>
+                        <select id="username" name="username" required class="block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
+                            <option value="" disabled selected>Loading users...</option>
+                        </select>
                     </div>
                 </div>
-
                 <div>
                     <label for="password" class="block text-sm font-medium text-gray-700">Password</label>
                     <div class="mt-1">
-                        <input id="password" name="password" type="password" required
-                            class="block w-full px-3 py-2 placeholder-gray-400 border border-gray-300 rounded-md shadow-sm appearance-none focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
+                        <input id="password" name="password" type="password" required class="block w-full px-3 py-2 placeholder-gray-400 border border-gray-300 rounded-md shadow-sm appearance-none focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
                     </div>
                 </div>
-                
                 <p id="login-error" class="text-sm text-red-600 hidden">Invalid username or password.</p>
-
                 <div>
-                    <button type="submit"
-                        class="flex justify-center w-full px-4 py-2 text-sm font-medium text-white bg-indigo-600 border border-transparent rounded-md shadow-sm hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                    <button type="submit" class="flex justify-center w-full px-4 py-2 text-sm font-medium text-white bg-indigo-600 border border-transparent rounded-md shadow-sm hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
                         Sign in
                     </button>
                 </div>
@@ -106,35 +72,17 @@
                     <div class="flex items-center">
                         <h3 class="font-semibold text-gray-700 w-20">Today:</h3>
                         <div class="flex-1 grid grid-cols-1 md:grid-cols-3 gap-4 text-center">
-                            <div>
-                                <h4 class="text-md font-medium text-gray-500">Added</h4>
-                                <p class="text-2xl font-bold text-indigo-600" id="today-added-count">0</p>
-                            </div>
-                            <div>
-                                <h4 class="text-md font-medium text-gray-500">Checked</h4>
-                                <p class="text-2xl font-bold text-blue-600" id="today-checked-count">0</p>
-                            </div>
-                            <div>
-                                <h4 class="text-md font-medium text-gray-500">Confirmed</h4>
-                                <p class="text-2xl font-bold text-green-600" id="today-confirmed-count">0</p>
-                            </div>
+                            <div><h4 class="text-md font-medium text-gray-500">Added</h4><p class="text-2xl font-bold text-indigo-600" id="today-added-count">0</p></div>
+                            <div><h4 class="text-md font-medium text-gray-500">Checked</h4><p class="text-2xl font-bold text-blue-600" id="today-checked-count">0</p></div>
+                            <div><h4 class="text-md font-medium text-gray-500">Confirmed</h4><p class="text-2xl font-bold text-green-600" id="today-confirmed-count">0</p></div>
                         </div>
                     </div>
                     <div class="flex items-center border-t pt-4 mt-4">
                         <h3 class="font-semibold text-gray-700 w-20">Total:</h3>
                         <div class="flex-1 grid grid-cols-1 md:grid-cols-3 gap-4 text-center">
-                            <div>
-                                <h4 class="text-md font-medium text-gray-500">Added</h4>
-                                <p class="text-2xl font-bold text-indigo-600" id="total-added-count">0</p>
-                            </div>
-                            <div>
-                                <h4 class="text-md font-medium text-gray-500">Checked</h4>
-                                <p class="text-2xl font-bold text-blue-600" id="total-checked-count">0</p>
-                            </div>
-                            <div>
-                                <h4 class="text-md font-medium text-gray-500">Confirmed</h4>
-                                <p class="text-2xl font-bold text-green-600" id="total-confirmed-count">0</p>
-                            </div>
+                            <div><h4 class="text-md font-medium text-gray-500">Added</h4><p class="text-2xl font-bold text-indigo-600" id="total-added-count">0</p></div>
+                            <div><h4 class="text-md font-medium text-gray-500">Checked</h4><p class="text-2xl font-bold text-blue-600" id="total-checked-count">0</p></div>
+                            <div><h4 class="text-md font-medium text-gray-500">Confirmed</h4><p class="text-2xl font-bold text-green-600" id="total-confirmed-count">0</p></div>
                         </div>
                     </div>
                 </div>
@@ -144,8 +92,7 @@
                 <h2 class="text-xl font-semibold mb-4 text-gray-800">User Management</h2>
                 <div class="bg-gray-50 p-4 rounded-lg border mb-6">
                     <h3 class="font-semibold mb-2">Existing Users</h3>
-                    <div id="user-list-container" class="space-y-3">
-                        </div>
+                    <div id="user-list-container" class="space-y-3"></div>
                 </div>
                 <div class="bg-gray-50 p-4 rounded-lg border">
                     <h3 class="font-semibold mb-2">Add New User</h3>
@@ -158,37 +105,58 @@
             </div>
             
             <div id="admin-panel" class="hidden bg-indigo-50 p-6 rounded-lg shadow-md mb-8 border border-indigo-200">
-                <h2 class="text-xl font-semibold mb-4 text-indigo-800">Admin Panel: Filters</h2>
-                <div id="filter-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-4">
+                <div class="flex justify-between items-center mb-4">
+                     <h2 class="text-xl font-semibold text-indigo-800">Advanced Case Filters</h2>
+                     <button id="reset-filters-btn" class="py-2 px-4 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-md hover:bg-gray-50">Reset Filters</button>
+                </div>
+                <div id="filter-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-4">
                     <div>
                         <label for="filter-case-no" class="block text-sm font-medium text-gray-700">Case Number</label>
-                        <input type="text" id="filter-case-no" placeholder="Search by case number" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm sm:text-sm">
+                        <input type="text" id="filter-case-no" class="filter-input mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm sm:text-sm">
+                    </div>
+                     <div>
+                        <label for="filter-status" class="block text-sm font-medium text-gray-700">Workflow Status</label>
+                        <select id="filter-status" class="filter-input mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm sm:text-sm">
+                            <option value="">All Statuses</option>
+                            <option>Uploaded</option>
+                            <option>Pending Check</option>
+                            <option>Checked</option>
+                            <option>Pending Confirmation</option>
+                            <option>Confirmed</option>
+                        </select>
                     </div>
                     <div>
-                        <label for="filter-volume" class="block text-sm font-medium text-gray-700">Volume</label>
-                        <input type="text" id="filter-volume" placeholder="Search by volume" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm sm:text-sm">
+                        <label for="filter-division" class="block text-sm font-medium text-gray-700">Division</label>
+                        <select id="filter-division" class="filter-input mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm sm:text-sm">
+                            <option value="">All Divisions</option>
+                            <option>High Court Division</option>
+                            <option>Appellate Division</option>
+                        </select>
+                    </div>
+                     <div>
+                        <label for="filter-added-date" class="block text-sm font-medium text-gray-700">Date Added</label>
+                        <input type="date" id="filter-added-date" class="filter-input mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm sm:text-sm">
                     </div>
                     <div>
-                        <label for="filter-user-name" class="block text-sm font-medium text-gray-700">Added by User</label>
-                        <select id="filter-user-name" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm sm:text-sm">
+                        <label for="filter-added-by" class="block text-sm font-medium text-gray-700">Added By</label>
+                        <select id="filter-added-by" class="filter-input mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm sm:text-sm">
                             <option value="">All Users</option>
                         </select>
                     </div>
                     <div>
-                        <label for="filter-judgment-date" class="block text-sm font-medium text-gray-700">Date of Judgment</label>
-                        <input type="date" id="filter-judgment-date" title="Filter by Judgment Date" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm sm:text-sm">
+                        <label for="filter-checked-by" class="block text-sm font-medium text-gray-700">Checked By</label>
+                        <select id="filter-checked-by" class="filter-input mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm sm:text-sm">
+                            <option value="">Any User</option>
+                        </select>
                     </div>
                     <div>
-                        <label for="filter-added-date" class="block text-sm font-medium text-gray-700">Date Case Added</label>
-                        <input type="date" id="filter-added-date" title="Filter by Added Date" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm sm:text-sm">
+                        <label for="filter-confirmed-by" class="block text-sm font-medium text-gray-700">Confirmed By</label>
+                        <select id="filter-confirmed-by" class="filter-input mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm sm:text-sm">
+                            <option value="">Any User</option>
+                        </select>
                     </div>
                 </div>
-                <div class="mt-6 flex space-x-3">
-                    <button id="search-btn" class="py-2 px-4 text-sm font-medium text-white bg-indigo-600 rounded-md hover:bg-indigo-700">Search</button>
-                    <button id="clear-filter-btn" class="py-2 px-4 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-md hover:bg-gray-50">Clear All Filters</button>
-                </div>
             </div>
-
 
             <div class="bg-white p-6 rounded-lg shadow-md mb-8">
                 <h2 class="text-xl font-semibold mb-4">Add a New Case</h2>
@@ -239,100 +207,22 @@
                             <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Workflow & Actions</th>
                         </tr>
                     </thead>
-                    <tbody id="cases-table-body" class="bg-white">
-                        </tbody>
+                    <tbody id="cases-table-body"></tbody>
                 </table>
             </div>
         </div>
     </div>
     
-    <div id="assign-modal" class="fixed inset-0 z-50 flex items-center justify-center hidden modal-backdrop">
-        <div class="bg-white rounded-lg shadow-xl p-6 m-4 max-w-md w-full">
-            <div class="flex justify-between items-center mb-4">
-                <h2 id="assign-modal-title" class="text-xl font-semibold">Assign Case</h2>
-                <button id="close-assign-modal-btn" class="text-gray-500 hover:text-gray-800 text-2xl font-bold">&times;</button>
-            </div>
-            <form id="assign-case-form">
-                <input type="hidden" id="assign-doc-id">
-                <input type="hidden" id="assign-action-type">
-                <div>
-                    <label for="assign-user" class="block text-sm font-medium text-gray-700">Assign to:</label>
-                    <select id="assign-user" name="assign-user" required class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
-                        </select>
-                </div>
-                <div class="mt-6 flex justify-end space-x-3">
-                    <button type="button" id="cancel-assign-btn" class="py-2 px-4 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
-                        Cancel
-                    </button>
-                    <button type="submit" class="inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
-                        Assign
-                    </button>
-                </div>
-            </form>
-        </div>
-    </div>
-    
-    <div id="add-note-modal" class="fixed inset-0 z-50 flex items-center justify-center hidden modal-backdrop">
-        <div class="bg-white rounded-lg shadow-xl p-6 m-4 max-w-md w-full">
-            <div class="flex justify-between items-center mb-4">
-                <h2 class="text-xl font-semibold">Add a Note</h2>
-                <button id="close-note-modal-btn" class="text-gray-500 hover:text-gray-800 text-2xl font-bold">&times;</button>
-            </div>
-            <form id="add-note-form">
-                <input type="hidden" id="note-doc-id">
-                <div>
-                    <label for="note-text" class="block text-sm font-medium text-gray-700">Note</label>
-                    <textarea id="note-text" name="note-text" rows="4" required class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"></textarea>
-                </div>
-                <div class="mt-6 flex justify-end space-x-3">
-                    <button type="button" id="cancel-note-btn" class="py-2 px-4 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
-                        Cancel
-                    </button>
-                    <button type="submit" class="inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
-                        Add Note
-                    </button>
-                </div>
-            </form>
-        </div>
-    </div>
-    
-    <div id="edit-modal" class="fixed inset-0 z-50 flex items-center justify-center hidden modal-backdrop">
-        <div class="bg-white rounded-lg shadow-xl p-6 m-4 max-w-2xl w-full">
-            <h2 class="text-xl font-semibold mb-4">Edit Case</h2>
-            <form id="edit-case-form">
-                <input type="hidden" id="edit-doc-id">
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <input type="text" id="edit-caseNumber" placeholder="Case Number" required class="block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm sm:text-sm">
-                    <input type="text" id="edit-volume" placeholder="Volume" class="block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm sm:text-sm">
-                    <select id="edit-division" required class="block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm sm:text-sm">
-                        <option>High Court Division</option>
-                        <option>Appellate Division</option>
-                    </select>
-                    <input type="date" id="edit-judgmentDate" class="block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm sm:text-sm">
-                    <textarea id="edit-partiesName" placeholder="Parties Name" required class="md:col-span-2 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm sm:text-sm"></textarea>
-                </div>
-                <div class="mt-6 flex justify-end space-x-3">
-                    <button type="button" id="cancel-edit-btn" class="py-2 px-4 border rounded-md">Cancel</button>
-                    <button type="submit" class="py-2 px-4 border rounded-md text-white bg-indigo-600">Save Changes</button>
-                </div>
-            </form>
-        </div>
-    </div>
-
-    <div id="message-box" class="fixed bottom-5 right-5 bg-green-500 text-white py-2 px-4 rounded-lg shadow-lg hidden transition-opacity duration-300">
-        <p id="message-text"></p>
-    </div>
-
+    <div id="modal-placeholder"></div>
+    <div id="message-box" class="fixed bottom-5 right-5 bg-green-500 text-white py-2 px-4 rounded-lg shadow-lg hidden transition-opacity duration-300"><p id="message-text"></p></div>
 
     <script type="module">
-        // Firebase Imports
+        // --- Firebase Imports ---
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-        import { getAnalytics } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-analytics.js";
         import { getAuth, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-        import { getFirestore, collection, addDoc, onSnapshot, doc, updateDoc, deleteDoc, setLogLevel, query, where, arrayUnion, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        import { getFirestore, collection, addDoc, onSnapshot, doc, updateDoc, deleteDoc, query, where, arrayUnion, setDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-        // --- Firebase Configuration and Initialization ---
-        // Your web app's Firebase configuration from the prompt
+        // --- Firebase Configuration ---
         const firebaseConfig = {
             apiKey: "AIzaSyAxSJl56RmG9-Mqe4to_VwqLz_5jsnahf8",
             authDomain: "bld-case-manager.firebaseapp.com",
@@ -342,11 +232,10 @@
             appId: "1:648706777616:web:e06751b348f59465a8a095",
             measurementId: "G-H4L7JNB50E"
         };
-        
-        // Define appId from the config for use in collection paths
         const appId = firebaseConfig.appId;
 
-        let app, auth, db, analytics, userId, casesCollectionRef, usersCollectionRef;
+        // --- Global State ---
+        let app, auth, db, userId, casesCollectionRef, usersCollectionRef;
         let unsubscribeFromCases = null;
         let localCases = [];
         let localUsers = {};
@@ -367,97 +256,75 @@
         const toggleUserManagementBtn = document.getElementById('toggle-user-management-btn');
         const addCaseForm = document.getElementById('add-case-form');
         const casesTableBody = document.getElementById('cases-table-body');
-        
-        // Modal elements
-        const assignModal = document.getElementById('assign-modal');
-        const assignCaseForm = document.getElementById('assign-case-form');
-        const closeAssignModalBtn = document.getElementById('close-assign-modal-btn');
-        const cancelAssignBtn = document.getElementById('cancel-assign-btn');
-        const assignUserSelect = document.getElementById('assign-user');
-        const addNoteModal = document.getElementById('add-note-modal');
-        const addNoteForm = document.getElementById('add-note-form');
-        const closeNoteModalBtn = document.getElementById('close-note-modal-btn');
-        const cancelNoteBtn = document.getElementById('cancel-note-btn');
         const messageBox = document.getElementById('message-box');
         const messageText = document.getElementById('message-text');
         
-        // Edit Modal elements
-        const editModal = document.getElementById('edit-modal');
-        const editCaseForm = document.getElementById('edit-case-form');
-        const cancelEditBtn = document.getElementById('cancel-edit-btn');
-        
-        // --- Main Application Logic ---
-
-        function populateUserFilterDropdown(users) {
-            const userFilter = document.getElementById('filter-user-name');
-            if (!userFilter) return;
-            const currentSelection = userFilter.value;
-            // Clear existing user options but keep the 'All Users' option
-            while (userFilter.options.length > 1) userFilter.remove(1);
-            users.forEach(user => {
-                const option = document.createElement('option');
-                option.value = user;
-                option.textContent = user;
-                userFilter.appendChild(option);
-            });
-            userFilter.value = currentSelection;
-        }
-
+        // --- Core Functions ---
         async function initializeAppAndLogin() {
             try {
-                // Initialize Firebase with the new config
                 app = initializeApp(firebaseConfig);
-                analytics = getAnalytics(app); // Initialize Analytics
                 db = getFirestore(app);
                 auth = getAuth(app);
-                setLogLevel('debug');
-                
-                await authenticateUser(); // Ensure we are authenticated before any DB calls
-
-                // Construct collection path using the new appId
+                await authenticateUser(); 
                 usersCollectionRef = collection(db, `artifacts/${appId}/public/data/users`);
-                
-                await fetchUsersForLogin();
-
+                fetchUsersForLogin();
             } catch (error) {
                 console.error("Firebase initialization failed:", error);
+                displayMessage("Application failed to start.", "error");
             }
         }
         
         async function fetchUsersForLogin() {
             try {
-                const unsubscribe = onSnapshot(usersCollectionRef, (snapshot) => {
-                    localUsers = {};
-                    snapshot.docs.forEach(doc => {
-                        localUsers[doc.id] = doc.data().password;
-                    });
-                    console.log("Fetched users:", localUsers);
-                    if (Object.keys(localUsers).length === 0 && !window.defaultsCreated) {
-                        window.defaultsCreated = true; // Prevent race condition
-                        createDefaultUsers();
-                    } else {
-                        updateUserDisplays();
+                onSnapshot(usersCollectionRef, 
+                    (snapshot) => {
+                        localUsers = {};
+                        snapshot.docs.forEach(doc => { localUsers[doc.id] = doc.data().password; });
+                        if (snapshot.empty && !window.defaultsCreated) {
+                            window.defaultsCreated = true;
+                            createDefaultUsers();
+                        } else {
+                            updateUserDisplays();
+                        }
+                    },
+                    (error) => {
+                        console.error("Error fetching users. Check Firestore rules.", error.message);
+                        displayMessage("Could not fetch user list.", "error");
                     }
-                });
-            } catch (e) {
-                console.error("Could not fetch users, creating defaults...", e);
-                if (!window.defaultsCreated) {
-                    window.defaultsCreated = true;
-                    createDefaultUsers();
-                }
-            }
+                );
+            } catch (e) { console.error("Error setting up user listener:", e); }
         }
         
         async function createDefaultUsers() {
-            const defaultUsers = {
-                'admin': 'adminpass', 'Sheikh': 'pass123', 'Shourav': 'pass123', 'Fahim': 'pass123'
-            };
-            for (const username in defaultUsers) {
-                await setDoc(doc(usersCollectionRef, username), { password: defaultUsers[username] });
+            const defaultUsers = { 'admin': 'adminpass', 'Sheikh': 'pass123', 'Shourav': 'pass123', 'Fahim': 'pass123' };
+            const promises = Object.entries(defaultUsers).map(([username, password]) => setDoc(doc(usersCollectionRef, username), { password }));
+            try { await Promise.all(promises); } 
+            catch (error) { console.error("Failed to create default users:", error); }
+        }
+        
+        async function authenticateUser() {
+            return new Promise((resolve, reject) => {
+                onAuthStateChanged(auth, async (user) => {
+                    if (user) { userId = user.uid; resolve(user); } 
+                    else {
+                        try { const cred = await signInAnonymously(auth); userId = cred.user.uid; resolve(cred.user); } 
+                        catch (error) { console.error("Anonymous auth failed:", error); reject(error); }
+                    }
+                });
+            });
+        }
+
+        // --- UI Rendering and State ---
+        function updateUserDisplays() {
+            populateLoginDropdown();
+            if (currentLoggedInUser === 'admin') {
+                populateUserList();
+                populateAdminFilterDropdowns();
             }
         }
 
         function populateLoginDropdown() {
+            const current = usernameSelect.value;
             usernameSelect.innerHTML = '<option value="" disabled selected>Select your name</option>';
             for (const username in localUsers) {
                 const option = document.createElement('option');
@@ -465,569 +332,200 @@
                 option.textContent = username.charAt(0).toUpperCase() + username.slice(1);
                 usernameSelect.appendChild(option);
             }
+            usernameSelect.value = current;
         }
-        
-        async function authenticateUser() {
-            return new Promise((resolve, reject) => {
-                onAuthStateChanged(auth, async (user) => {
-                    if (user) {
-                        console.log("Already signed in with UID:", user.uid);
-                        userId = user.uid;
-                        resolve(user);
-                    } else {
-                        try {
-                            // The custom token logic was removed, so we always sign in anonymously first.
-                            const userCredential = await signInAnonymously(auth);
-                            userId = userCredential.user.uid;
-                            console.log("Signed in anonymously with UID:", userId);
-                            resolve(userCredential.user);
-                        } catch (error) {
-                            console.error("Anonymous authentication failed:", error);
-                            reject(error);
-                        }
-                    }
+
+        function populateAdminFilterDropdowns() {
+            const users = Object.keys(localUsers);
+            const addedBySelect = document.getElementById('filter-added-by');
+            const checkedBySelect = document.getElementById('filter-checked-by');
+            const confirmedBySelect = document.getElementById('filter-confirmed-by');
+
+            [addedBySelect, checkedBySelect, confirmedBySelect].forEach(select => {
+                const currentVal = select.value;
+                select.innerHTML = select.options[0].outerHTML;
+                users.forEach(user => {
+                    if (user === 'admin' && select !== addedBySelect) return;
+                    const option = document.createElement('option');
+                    option.value = user;
+                    option.textContent = user;
+                    select.appendChild(option);
                 });
+                select.value = currentVal;
             });
         }
 
-        function setupAppForUser() {
-            if (!userId) return;
-            const collectionPath = `artifacts/${appId}/public/data/cases`;
-            casesCollectionRef = collection(db, collectionPath);
-            listenForCaseUpdates();
+        function populateUserList() {
+            const container = document.getElementById('user-list-container');
+            container.innerHTML = ''; 
+            for (const username in localUsers) {
+                if (username === 'admin') continue;
+                const div = document.createElement('div');
+                div.className = 'grid grid-cols-3 gap-4 items-center';
+                div.innerHTML = `
+                    <span class="font-medium col-span-1">${username}</span>
+                    <input type="password" id="pass-${username}" placeholder="New Password" class="col-span-1 block w-full px-3 py-1 border border-gray-300 rounded-md shadow-sm sm:text-sm">
+                    <button data-username="${username}" class="change-pass-btn col-span-1 py-1 px-3 text-sm font-medium text-white bg-indigo-500 rounded-md hover:bg-indigo-600">Change Password</button>
+                `;
+                container.appendChild(div);
+            }
         }
 
         function displayMessage(message, type = 'success') {
             messageText.textContent = message;
             messageBox.classList.remove('hidden', 'bg-green-500', 'bg-red-500');
             messageBox.classList.add(type === 'success' ? 'bg-green-500' : 'bg-red-500');
-            setTimeout(() => messageBox.classList.add('hidden'), 3000);
-        }
-
-        function getStatusInfo(caseData) {
-            switch (caseData.status) {
-                case 'Uploaded': return { text: 'Uploaded', color: 'bg-gray-100 text-gray-800' };
-                case 'Pending Check': return { text: `Pending Check (${caseData.assignedForCheck})`, color: 'bg-yellow-100 text-yellow-800' };
-                case 'Checked': return { text: 'Checked', color: 'bg-blue-100 text-blue-800' };
-                case 'Pending Confirmation': return { text: `Pending Confirmation (${caseData.assignedForConfirm})`, color: 'bg-purple-100 text-purple-800' };
-                case 'Confirmed': return { text: 'Confirmed', color: 'bg-green-100 text-green-800' };
-                default: return { text: 'Unknown', color: 'bg-gray-100 text-gray-800' };
-            }
-        }
-        
-        function getLocalDateString(dateStr) {
-            if (!dateStr) return null;
-            try {
-                const date = new Date(dateStr);
-                if (isNaN(date)) return null;
-                // 'en-CA' format is YYYY-MM-DD which is useful for comparisons
-                return date.toLocaleDateString('en-CA', { timeZone: 'Asia/Dhaka' });
-            } catch (e) {
-                return null;
-            }
-        }
-
-        function renderCases(cases) {
-            casesTableBody.innerHTML = '';
-
-            if (cases.length === 0) {
-                casesTableBody.innerHTML = `<tr><td colspan="5" class="px-6 py-12 text-center text-gray-500">No cases found.</td></tr>`;
-                return;
-            }
-            
-            if (currentLoggedInUser === 'admin') {
-                const groupedCases = cases.reduce((acc, caseData) => {
-                    const date = getLocalDateString(caseData.createdAt);
-                    if (!date) return acc;
-                    if (!acc[date]) {
-                        acc[date] = [];
-                    }
-                    acc[date].push(caseData);
-                    return acc;
-                }, {});
-
-                const sortedDates = Object.keys(groupedCases).sort((a, b) => new Date(b) - new Date(a));
-                
-                let si_counter = 1;
-                sortedDates.forEach(date => {
-                    const headerRow = document.createElement('tr');
-                    headerRow.className = 'date-header-row';
-                    const formattedDate = new Date(date).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
-                    headerRow.innerHTML = `<td colspan="5" class="px-6 py-2 bg-gray-100 text-gray-800 font-bold text-sm">${formattedDate}</td>`;
-                    casesTableBody.appendChild(headerRow);
-
-                    groupedCases[date].forEach(caseData => {
-                        renderCaseRow(caseData, si_counter++);
-                    });
-                });
-
-            } else {
-                let si_counter = 1;
-                cases.forEach(caseData => renderCaseRow(caseData, si_counter++));
-            }
-        }
-
-        function renderCaseRow(caseData, si_counter) {
-            const row = document.createElement('tr');
-            row.classList.add('case-row');
-            
-            if (currentLoggedInUser !== 'admin') {
-                if (caseData.confirmedBy === currentLoggedInUser) {
-                    row.classList.add('bg-green-50');
-                } else if (caseData.checkedBy === currentLoggedInUser) {
-                    row.classList.add('bg-yellow-50');
-                } else if (caseData.addedBy === currentLoggedInUser) {
-                    row.classList.add('bg-blue-50');
-                }
-            }
-
-            const statusInfo = getStatusInfo(caseData);
-            const isAdmin = currentLoggedInUser === 'admin';
-
-            let workflowHtml = `<div class="flex flex-col items-start space-y-2">
-                <span class="px-2.5 py-0.5 inline-flex text-xs leading-5 font-semibold rounded-full ${statusInfo.color}">${statusInfo.text}</span>`;
-            
-            switch (caseData.status) {
-                case 'Uploaded':
-                    if (caseData.addedBy === currentLoggedInUser || isAdmin) {
-                        workflowHtml += `<button data-id="${caseData.id}" data-action="assign-check" class="assign-btn text-xs font-semibold text-white bg-blue-500 hover:bg-blue-600 rounded-md px-3 py-1 shadow-sm">Assign for Check</button>`;
-                    }
-                    break;
-                case 'Pending Check':
-                    if (caseData.assignedForCheck === currentLoggedInUser) {
-                        workflowHtml += `<button data-id="${caseData.id}" class="mark-checked-btn text-xs font-semibold text-white bg-yellow-500 hover:bg-yellow-600 rounded-md px-3 py-1 shadow-sm">Mark as Checked</button>`;
-                    }
-                    if (caseData.addedBy === currentLoggedInUser || isAdmin) {
-                        workflowHtml += `<button data-id="${caseData.id}" data-action="assign-check" class="assign-btn text-xs font-semibold text-white bg-blue-500 hover:bg-blue-600 rounded-md px-3 py-1 shadow-sm mt-1">Re-assign Check</button>`;
-                    }
-                    break;
-                case 'Checked':
-                    if (caseData.checkedBy === currentLoggedInUser || isAdmin) {
-                        workflowHtml += `<button data-id="${caseData.id}" data-action="assign-confirm" class="assign-btn text-xs font-semibold text-white bg-purple-500 hover:bg-purple-600 rounded-md px-3 py-1 shadow-sm">Assign for Confirm</button>`;
-                    }
-                    break;
-                case 'Pending Confirmation':
-                    if (caseData.assignedForConfirm === currentLoggedInUser) {
-                        workflowHtml += `<button data-id="${caseData.id}" class="mark-confirmed-btn text-xs font-semibold text-white bg-green-500 hover:bg-green-600 rounded-md px-3 py-1 shadow-sm">Mark as Confirmed</button>`;
-                    }
-                    if (caseData.checkedBy === currentLoggedInUser || isAdmin) {
-                        workflowHtml += `<button data-id="${caseData.id}" data-action="assign-confirm" class="assign-btn text-xs font-semibold text-white bg-purple-500 hover:bg-purple-600 rounded-md px-3 py-1 shadow-sm mt-1">Re-assign Confirm</button>`;
-                    }
-                    break;
-            }
-            
-            workflowHtml += `<button data-id="${caseData.id}" class="add-note-btn text-xs font-semibold text-gray-700 bg-gray-200 hover:bg-gray-300 rounded-md px-3 py-1 shadow-sm mt-2">Add Note</button>`;
-            
-            if (caseData.addedBy === currentLoggedInUser || isAdmin) {
-                workflowHtml += `<div class="flex space-x-2 pt-2">
-                                        <button data-id="${caseData.id}" class="edit-btn text-xs font-medium text-gray-600 hover:text-gray-800">Edit</button>
-                                        <button data-id="${caseData.id}" class="delete-btn text-xs font-medium text-red-600 hover:text-red-800">Delete</button>
-                                    </div>`;
-            }
-            workflowHtml += `</div>`;
-
-            let notesHtml = '<div class="space-y-2">';
-            if (caseData.notes && caseData.notes.length > 0) {
-                caseData.notes.forEach(note => {
-                    notesHtml += `
-                        <div class="text-xs p-2 bg-gray-50 rounded border border-gray-200">
-                            <p class="text-gray-800">${note.text}</p>
-                            <p class="text-gray-500 mt-1 font-semibold">${note.user} - <span class="font-normal">${note.timestamp}</span></p>
-                        </div>
-                    `;
-                });
-            } else {
-                notesHtml += `<p class="text-xs text-gray-400">No notes yet.</p>`;
-            }
-            notesHtml += '</div>';
-            
-            let auditTrailHtml = `
-                <div class="flex items-center">
-                    <svg class="w-4 h-4 mr-2 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-                    <div><strong>Added by:</strong> ${caseData.addedBy || 'N/A'}<div class="text-gray-500">${caseData.createdAt || ''}</div></div>
-                </div>
-                <div class="flex items-center">
-                    <svg class="w-4 h-4 mr-2 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-                    <div><strong>Checked by:</strong> ${caseData.checkedBy || 'N/A'}<div class="text-gray-500">${caseData.checkedAt || ''}</div></div>
-                </div>
-                <div class="flex items-center">
-                    <svg class="w-4 h-4 mr-2 text-purple-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"></path></svg>
-                    <div><strong>Confirmed by:</strong> ${caseData.confirmedBy || 'N/A'}<div class="text-gray-500">${caseData.confirmedAt || ''}</div></div>
-                </div>
-            `;
-
-            if (caseData.auditLog && caseData.auditLog.length > 0) {
-                caseData.auditLog.forEach(log => {
-                    auditTrailHtml += `
-                        <div class="flex items-center mt-2 border-t pt-2 border-gray-200">
-                            <svg class="w-4 h-4 mr-2 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-                            <div><strong>${log.action}</strong><div class="text-gray-500">${log.timestamp}</div></div>
-                        </div>
-                        `;
-                });
-            }
-
-            row.innerHTML = `
-                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900 align-top">${si_counter}</td>
-                <td class="px-6 py-4 align-top">
-                    <div class="text-lg font-bold text-gray-900">${caseData.caseNumber}</div>
-                    <div class="text-sm text-gray-700">${caseData.partiesName}</div>
-                    <div class="mt-2 flex items-center text-xs text-gray-500">
-                        <span>Vol: ${caseData.volume || 'N/A'}</span><span class="mx-2">|</span><span>${caseData.division}</span>
-                    </div>
-                    <div class="mt-1 text-xs text-gray-500">Judgment: ${caseData.judgmentDate || 'N/A'}</div>
-                </td>
-                <td class="px-6 py-4 align-top">${notesHtml}</td>
-                <td class="px-6 py-4 align-top text-xs text-gray-600 space-y-2">${auditTrailHtml}</td>
-                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium align-top">${workflowHtml}</td>
-            `;
-            casesTableBody.appendChild(row);
-        }
-        
-        function updateAdminCounters() {
-            if (currentLoggedInUser !== 'admin') return;
-
-            const today = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Dhaka' });
-
-            const totalAdded = localCases.length;
-            const totalChecked = localCases.filter(c => c.checkedAt).length;
-            const totalConfirmed = localCases.filter(c => c.confirmedAt).length;
-
-            const todayAdded = localCases.filter(c => getLocalDateString(c.createdAt) === today).length;
-            const todayChecked = localCases.filter(c => getLocalDateString(c.checkedAt) === today).length;
-            const todayConfirmed = localCases.filter(c => getLocalDateString(c.confirmedAt) === today).length;
-
-            document.getElementById('total-added-count').textContent = totalAdded;
-            document.getElementById('total-checked-count').textContent = totalChecked;
-            document.getElementById('total-confirmed-count').textContent = totalConfirmed;
-
-            document.getElementById('today-added-count').textContent = todayAdded;
-            document.getElementById('today-checked-count').textContent = todayChecked;
-            document.getElementById('today-confirmed-count').textContent = todayConfirmed;
+            setTimeout(() => messageBox.classList.add('hidden'), 4000);
         }
 
         function listenForCaseUpdates() {
             if (unsubscribeFromCases) unsubscribeFromCases();
-            
-            let casesQuery;
-            if (currentLoggedInUser === 'admin') {
-                casesQuery = query(casesCollectionRef);
-            } else {
-                casesQuery = query(casesCollectionRef, where("involvedUsers", "array-contains", currentLoggedInUser));
-            }
+            const q = currentLoggedInUser === 'admin' 
+                ? query(casesCollectionRef)
+                : query(casesCollectionRef, where("involvedUsers", "array-contains", currentLoggedInUser));
 
-            unsubscribeFromCases = onSnapshot(casesQuery, (snapshot) => {
+            unsubscribeFromCases = onSnapshot(q, (snapshot) => {
                 localCases = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
-                
-                if (currentLoggedInUser === 'admin') {
-                    const uniqueUsers = [...new Set(localCases.map(c => c.addedBy).filter(Boolean))];
-                    populateUserFilterDropdown(uniqueUsers);
-                    updateAdminCounters();
-                }
-                
+                if (currentLoggedInUser === 'admin') updateAdminCounters();
                 applyAdminFilters();
             }, (error) => {
                 console.error("Error listening for case updates:", error);
                 displayMessage("Could not fetch case data.", "error");
             });
         }
-
-        async function handleAddCase(e) {
-            e.preventDefault();
-            const initialNoteText = addCaseForm.initialNote.value.trim();
-            const notes = [];
-            if (initialNoteText) {
-                notes.push({
-                    text: initialNoteText,
-                    user: currentLoggedInUser,
-                    timestamp: new Date().toLocaleString('en-US', { timeZone: 'Asia/Dhaka' })
-                });
-            }
-
-            const newCase = {
-                caseNumber: addCaseForm.caseNumber.value,
-                volume: addCaseForm.volume.value,
-                division: addCaseForm.division.value,
-                partiesName: addCaseForm.partiesName.value,
-                judgmentDate: addCaseForm.judgmentDate.value,
-                status: 'Uploaded',
-                createdAt: new Date().toLocaleString('en-US', { timeZone: 'Asia/Dhaka' }),
-                addedBy: currentLoggedInUser,
-                involvedUsers: [currentLoggedInUser],
-                auditLog: [],
-                notes: notes
-            };
-            try {
-                await addDoc(casesCollectionRef, newCase);
-                displayMessage("Case added successfully!", "success");
-                addCaseForm.reset();
-            } catch (error) {
-                console.error("Error adding document: ", error);
-                displayMessage("Failed to add case.", "error");
-            }
-        }
-        
-        function openAssignModal(docId, actionType) {
-            document.getElementById('assign-doc-id').value = docId;
-            document.getElementById('assign-action-type').value = actionType;
-            document.getElementById('assign-modal-title').textContent = actionType === 'assign-check' ? 'Assign for Checking' : 'Assign for Confirmation';
-            
-            assignUserSelect.innerHTML = '';
-            Object.keys(localUsers).filter(u => u !== 'admin').forEach(user => {
-                const option = document.createElement('option');
-                option.value = user;
-                option.textContent = user;
-                assignUserSelect.appendChild(option);
-            });
-
-            assignModal.classList.remove('hidden');
-        }
-
-        async function handleAssignCase(e) {
-            e.preventDefault();
-            const docId = document.getElementById('assign-doc-id').value;
-            const actionType = document.getElementById('assign-action-type').value;
-            const assignedUser = assignUserSelect.value;
-            
-            if (!docId || !assignedUser) return;
-
-            const caseToUpdate = localCases.find(c => c.id === docId);
-            if (!caseToUpdate) {
-                displayMessage("Case not found.", "error");
-                return;
-            }
-
-            let updateData;
-            let auditAction = '';
-            
-            if (actionType === 'assign-check') {
-                updateData = { status: 'Pending Check', assignedForCheck: assignedUser, involvedUsers: arrayUnion(assignedUser) };
-                if (caseToUpdate.status === 'Pending Check') {
-                    auditAction = `Re-assigned for Check to ${assignedUser} by ${currentLoggedInUser}`;
-                } else {
-                    auditAction = `Assigned for Check to ${assignedUser} by ${currentLoggedInUser}`;
-                }
-            } else { // assign-confirm
-                updateData = { status: 'Pending Confirmation', assignedForConfirm: assignedUser, involvedUsers: arrayUnion(assignedUser) };
-                if (caseToUpdate.status === 'Pending Confirmation') {
-                    auditAction = `Re-assigned for Confirm to ${assignedUser} by ${currentLoggedInUser}`;
-                } else {
-                    auditAction = `Assigned for Confirm to ${assignedUser} by ${currentLoggedInUser}`;
-                }
-            }
-
-            const auditLogEntry = {
-                action: auditAction,
-                timestamp: new Date().toLocaleString('en-US', { timeZone: 'Asia/Dhaka' })
-            };
-            updateData.auditLog = arrayUnion(auditLogEntry);
-
-            try {
-                const docRef = doc(db, `artifacts/${appId}/public/data/cases`, docId);
-                await updateDoc(docRef, updateData);
-                displayMessage(`Case assigned to ${assignedUser}`, 'success');
-                assignModal.classList.add('hidden');
-            } catch (error) {
-                console.error("Error assigning case:", error);
-                displayMessage("Failed to assign case.", "error");
-            }
-        }
-        
-        async function handleMarkAsChecked(docId) {
-            const updateData = {
-                status: 'Checked',
-                checkedBy: currentLoggedInUser,
-                checkedAt: new Date().toLocaleString('en-US', { timeZone: 'Asia/Dhaka' }),
-                assignedForCheck: ''
-            };
-            try {
-                const docRef = doc(db, `artifacts/${appId}/public/data/cases`, docId);
-                await updateDoc(docRef, updateData);
-                displayMessage('Case marked as checked!', 'success');
-            } catch(error) {
-                console.error("Error marking as checked:", error);
-                displayMessage("Operation failed.", "error");
-            }
-        }
-        
-        async function handleMarkAsConfirmed(docId) {
-            const updateData = {
-                status: 'Confirmed',
-                confirmedBy: currentLoggedInUser,
-                confirmedAt: new Date().toLocaleString('en-US', { timeZone: 'Asia/Dhaka' }),
-                assignedForConfirm: ''
-            };
-            try {
-                const docRef = doc(db, `artifacts/${appId}/public/data/cases`, docId);
-                await updateDoc(docRef, updateData);
-                displayMessage('Case marked as confirmed!', 'success');
-            } catch(error) {
-                console.error("Error marking as confirmed:", error);
-                displayMessage("Operation failed.", "error");
-            }
-        }
-
-        async function handleDeleteCase(docId) {
-            if (!docId) return;
-            try {
-                const docRef = doc(db, `artifacts/${appId}/public/data/cases`, docId);
-                await deleteDoc(docRef);
-                displayMessage("Case deleted successfully!", "success");
-            } catch (error) {
-                console.error("Error deleting document: ", error);
-                displayMessage("Failed to delete case.", "error");
-            }
-        }
-        
-        function openEditModal(docId) {
-            const caseToEdit = localCases.find(c => c.id === docId);
-            if (!caseToEdit) return;
-            
-            document.getElementById('edit-doc-id').value = docId;
-            document.getElementById('edit-caseNumber').value = caseToEdit.caseNumber;
-            document.getElementById('edit-volume').value = caseToEdit.volume;
-            document.getElementById('edit-division').value = caseToEdit.division;
-            document.getElementById('edit-partiesName').value = caseToEdit.partiesName;
-            document.getElementById('edit-judgmentDate').value = caseToEdit.judgmentDate;
-            
-            editModal.classList.remove('hidden');
-        }
-
-        function openAddNoteModal(docId) {
-            document.getElementById('note-doc-id').value = docId;
-            addNoteForm.reset();
-            addNoteModal.classList.remove('hidden');
-        }
-
-        async function handleAddNote(e) {
-            e.preventDefault();
-            const docId = document.getElementById('note-doc-id').value;
-            const noteText = document.getElementById('note-text').value.trim();
-            if (!docId || !noteText) return;
-
-            const newNote = {
-                text: noteText,
-                user: currentLoggedInUser,
-                timestamp: new Date().toLocaleString('en-US', { timeZone: 'Asia/Dhaka' })
-            };
-
-            try {
-                const docRef = doc(db, `artifacts/${appId}/public/data/cases`, docId);
-                await updateDoc(docRef, {
-                    notes: arrayUnion(newNote)
-                });
-                displayMessage('Note added successfully!', 'success');
-                addNoteModal.classList.add('hidden');
-            } catch (error) {
-                console.error("Error adding note:", error);
-                displayMessage("Failed to add note.", "error");
-            }
-        }
-
-        async function handleUpdateCase(e) {
-            e.preventDefault();
-            const docId = document.getElementById('edit-doc-id').value;
-            const updatedData = {
-                caseNumber: document.getElementById('edit-caseNumber').value,
-                volume: document.getElementById('edit-volume').value,
-                division: document.getElementById('edit-division').value,
-                partiesName: document.getElementById('edit-partiesName').value,
-                judgmentDate: document.getElementById('edit-judgmentDate').value,
-            };
-            try {
-                await updateDoc(doc(casesCollectionRef, docId), updatedData);
-                displayMessage("Case updated successfully!", "success");
-                editModal.classList.add('hidden');
-            } catch (error) {
-                console.error("Error updating case:", error);
-                displayMessage("Failed to update case.", "error");
-            }
-        }
         
         function applyAdminFilters() {
-            let filteredCases = [...localCases];
-            
+            let filtered = [...localCases];
             if (currentLoggedInUser === 'admin') {
-                const caseNo = document.getElementById('filter-case-no').value.toLowerCase();
-                if (caseNo) {
-                    filteredCases = filteredCases.filter(c => c.caseNumber.toLowerCase().includes(caseNo));
-                }
-                
-                const volume = document.getElementById('filter-volume').value.toLowerCase();
-                if (volume) {
-                    filteredCases = filteredCases.filter(c => c.volume && c.volume.toLowerCase().includes(volume));
-                }
-
-                const userName = document.getElementById('filter-user-name').value;
-                if (userName) {
-                    filteredCases = filteredCases.filter(c => c.addedBy === userName);
-                }
-                
-                const judgmentDate = document.getElementById('filter-judgment-date').value;
-                if (judgmentDate) {
-                    filteredCases = filteredCases.filter(c => c.judgmentDate && c.judgmentDate === judgmentDate);
-                }
-
-                const addedDate = document.getElementById('filter-added-date').value;
-                if (addedDate) {
-                    filteredCases = filteredCases.filter(c => {
-                        if (!c.createdAt) return false;
-                        const caseDateStr = getLocalDateString(c.createdAt);
-                        return caseDateStr === addedDate;
-                    });
-                }
+                const filters = {
+                    caseNo: document.getElementById('filter-case-no').value.toLowerCase(),
+                    status: document.getElementById('filter-status').value,
+                    division: document.getElementById('filter-division').value,
+                    addedDate: document.getElementById('filter-added-date').value,
+                    addedBy: document.getElementById('filter-added-by').value,
+                    checkedBy: document.getElementById('filter-checked-by').value,
+                    confirmedBy: document.getElementById('filter-confirmed-by').value
+                };
+                if (filters.caseNo) filtered = filtered.filter(c => c.caseNumber.toLowerCase().includes(filters.caseNo));
+                if (filters.status) filtered = filtered.filter(c => c.status === filters.status);
+                if (filters.division) filtered = filtered.filter(c => c.division === filters.division);
+                if (filters.addedBy) filtered = filtered.filter(c => c.addedBy === filters.addedBy);
+                if (filters.checkedBy) filtered = filtered.filter(c => c.checkedBy === filters.checkedBy);
+                if (filters.confirmedBy) filtered = filtered.filter(c => c.confirmedBy === filters.confirmedBy);
+                if (filters.addedDate) filtered = filtered.filter(c => c.createdAt && new Date(c.createdAt).toLocaleDateString('en-CA') === filters.addedDate);
             }
-            
-            renderCases(filteredCases);
+            renderCases(filtered);
         }
 
-        async function handleLogin(e) {
+        function renderCases(cases) {
+            casesTableBody.innerHTML = cases.length === 0
+                ? `<tr><td colspan="5" class="px-6 py-12 text-center text-gray-500">No cases found matching filters.</td></tr>`
+                : cases.map((caseData, index) => renderCaseRow(caseData, index + 1)).join('');
+        }
+        
+        function getStatusInfo(caseData) {
+            switch (caseData.status) {
+                case 'Uploaded': return { text: 'Uploaded', color: 'bg-gray-100 text-gray-800' };
+                case 'Pending Check': return { text: `Pending Check (${caseData.assignedForCheck || 'N/A'})`, color: 'bg-yellow-100 text-yellow-800' };
+                case 'Checked': return { text: 'Checked', color: 'bg-blue-100 text-blue-800' };
+                case 'Pending Confirmation': return { text: `Pending Conf. (${caseData.assignedForConfirm || 'N/A'})`, color: 'bg-purple-100 text-purple-800' };
+                case 'Confirmed': return { text: 'Confirmed', color: 'bg-green-100 text-green-800' };
+                default: return { text: 'Unknown', color: 'bg-gray-100 text-gray-800' };
+            }
+        }
+        
+        function renderCaseRow(caseData, si_counter) {
+            let rowClass = 'case-row';
+            if (currentLoggedInUser !== 'admin') {
+                if (caseData.confirmedBy === currentLoggedInUser) rowClass += ' bg-green-50';
+                else if (caseData.checkedBy === currentLoggedInUser) rowClass += ' bg-yellow-50';
+                else if (caseData.addedBy === currentLoggedInUser) rowClass += ' bg-blue-50';
+            }
+
+            const statusInfo = getStatusInfo(caseData);
+            const isAdmin = currentLoggedInUser === 'admin';
+            const canAssignCheck = isAdmin || caseData.addedBy === currentLoggedInUser;
+            const canAssignConfirm = isAdmin || caseData.checkedBy === currentLoggedInUser;
+            const canEdit = isAdmin || caseData.addedBy === currentLoggedInUser;
+
+            let workflowHtml = `<div class="flex flex-col items-start space-y-2">
+                <span class="px-2.5 py-0.5 inline-flex text-xs leading-5 font-semibold rounded-full ${statusInfo.color}">${statusInfo.text}</span>`;
+            
+            if (caseData.status === 'Uploaded' && canAssignCheck) workflowHtml += `<button data-id="${caseData.id}" data-action="assign-check" class="assign-btn text-xs font-semibold text-white bg-blue-500 hover:bg-blue-600 rounded-md px-3 py-1 shadow-sm">Assign for Check</button>`;
+            if (caseData.status === 'Pending Check' && caseData.assignedForCheck === currentLoggedInUser) workflowHtml += `<button data-id="${caseData.id}" class="mark-checked-btn text-xs font-semibold text-white bg-yellow-500 hover:bg-yellow-600 rounded-md px-3 py-1 shadow-sm">Mark as Checked</button>`;
+            if (caseData.status === 'Pending Check' && canAssignCheck) workflowHtml += `<button data-id="${caseData.id}" data-action="assign-check" class="assign-btn text-xs font-semibold text-white bg-blue-500 hover:bg-blue-600 rounded-md px-3 py-1 shadow-sm mt-1">Re-assign Check</button>`;
+            if (caseData.status === 'Checked' && canAssignConfirm) workflowHtml += `<button data-id="${caseData.id}" data-action="assign-confirm" class="assign-btn text-xs font-semibold text-white bg-purple-500 hover:bg-purple-600 rounded-md px-3 py-1 shadow-sm">Assign for Confirm</button>`;
+            if (caseData.status === 'Pending Confirmation' && caseData.assignedForConfirm === currentLoggedInUser) workflowHtml += `<button data-id="${caseData.id}" class="mark-confirmed-btn text-xs font-semibold text-white bg-green-500 hover:bg-green-600 rounded-md px-3 py-1 shadow-sm">Mark as Confirmed</button>`;
+            if (caseData.status === 'Pending Confirmation' && canAssignConfirm) workflowHtml += `<button data-id="${caseData.id}" data-action="assign-confirm" class="assign-btn text-xs font-semibold text-white bg-purple-500 hover:bg-purple-600 rounded-md px-3 py-1 shadow-sm mt-1">Re-assign Confirm</button>`;
+            
+            workflowHtml += `<button data-id="${caseData.id}" class="add-note-btn text-xs font-semibold text-gray-700 bg-gray-200 hover:bg-gray-300 rounded-md px-3 py-1 shadow-sm mt-2">Add Note</button>`;
+            if (canEdit) workflowHtml += `<div class="flex space-x-2 pt-2"><button data-id="${caseData.id}" class="edit-btn text-xs font-medium text-gray-600 hover:text-gray-800">Edit</button><button data-id="${caseData.id}" class="delete-btn text-xs font-medium text-red-600 hover:text-red-800">Delete</button></div>`;
+            workflowHtml += `</div>`;
+
+            const notesHtml = (caseData.notes && caseData.notes.length > 0)
+                ? `<div class="space-y-2">${caseData.notes.slice().reverse().map(note => `<div class="text-xs p-2 bg-gray-50 rounded border border-gray-200"><p class="text-gray-800">${note.text}</p><p class="text-gray-500 mt-1 font-semibold">${note.user} - <span class="font-normal">${new Date(note.timestamp).toLocaleString()}</span></p></div>`).join('')}</div>`
+                : `<p class="text-xs text-gray-400">No notes yet.</p>`;
+            
+            return `
+                <tr class="${rowClass}">
+                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900 align-top">${si_counter}</td>
+                    <td class="px-6 py-4 align-top">
+                        <div class="text-lg font-bold text-gray-900">${caseData.caseNumber}</div>
+                        <div class="text-sm text-gray-700">${caseData.partiesName}</div>
+                        <div class="mt-2 flex items-center text-xs text-gray-500">
+                            <span>Vol: ${caseData.volume || 'N/A'}</span><span class="mx-2">|</span><span>${caseData.division}</span>
+                        </div>
+                        <div class="mt-1 text-xs text-gray-500">Judgment: ${caseData.judgmentDate || 'N/A'}</div>
+                    </td>
+                    <td class="px-6 py-4 align-top">${notesHtml}</td>
+                    <td class="px-6 py-4 align-top text-xs text-gray-600 space-y-2">
+                        <div class="flex items-center"><strong>Added by:</strong><span class="ml-1">${caseData.addedBy || 'N/A'}</span></div>
+                        <div class="flex items-center"><strong>Checked by:</strong><span class="ml-1">${caseData.checkedBy || 'N/A'}</span></div>
+                        <div class="flex items-center"><strong>Confirmed by:</strong><span class="ml-1">${caseData.confirmedBy || 'N/A'}</span></div>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium align-top">${workflowHtml}</td>
+                </tr>`;
+        }
+
+        // --- Admin Counters ---
+        function updateAdminCounters() {
+            if (currentLoggedInUser !== 'admin') return;
+            const today = new Date().toLocaleDateString('en-CA');
+            document.getElementById('total-added-count').textContent = localCases.length;
+            document.getElementById('total-checked-count').textContent = localCases.filter(c => c.checkedAt).length;
+            document.getElementById('total-confirmed-count').textContent = localCases.filter(c => c.confirmedAt).length;
+            document.getElementById('today-added-count').textContent = localCases.filter(c => c.createdAt && new Date(c.createdAt).toLocaleDateString('en-CA') === today).length;
+            document.getElementById('today-checked-count').textContent = localCases.filter(c => c.checkedAt && new Date(c.checkedAt).toLocaleDateString('en-CA') === today).length;
+            document.getElementById('today-confirmed-count').textContent = localCases.filter(c => c.confirmedAt && new Date(c.confirmedAt).toLocaleDateString('en-CA') === today).length;
+        }
+        
+        // --- Event Handlers & Data Logic ---
+        function handleLogin(e) {
             e.preventDefault();
+            loginError.classList.add('hidden');
             const username = loginForm.username.value;
             const password = loginForm.password.value;
 
             if (localUsers[username] && localUsers[username] === password) {
                 currentLoggedInUser = username;
                 loggedInUserSpan.textContent = username;
-                
                 appPage.classList.remove('hidden');
                 loginPage.classList.add('hidden');
-                loginError.classList.add('hidden');
                 
+                // BUG FIX: Initialize the cases collection reference AFTER login
+                casesCollectionRef = collection(db, `artifacts/${appId}/public/data/cases`);
+
                 if (currentLoggedInUser === 'admin') {
                     adminPanel.classList.remove('hidden');
                     adminNav.classList.remove('hidden');
                     adminCounters.classList.remove('hidden');
-                    const addUserForm = document.getElementById('add-user-form');
-                    const userListContainer = document.getElementById('user-list-container');
-                    const searchBtn = document.getElementById('search-btn');
-                    const clearFilterBtn = document.getElementById('clear-filter-btn');
-
-                    searchBtn.addEventListener('click', applyAdminFilters);
-                    toggleUserManagementBtn.addEventListener('click', () => userManagementSection.classList.toggle('hidden'));
-
-                    addUserForm.addEventListener('submit', handleAddUser);
-                    userListContainer.addEventListener('click', (e) => {
-                        if (e.target.classList.contains('change-pass-btn')) {
-                            const userToChange = e.target.dataset.username;
-                            handleChangePassword(userToChange);
-                        }
-                    });
-
-                    clearFilterBtn.addEventListener('click', () => {
-                        document.getElementById('filter-container').querySelectorAll('input, select').forEach(el => el.value = '');
-                        applyAdminFilters();
-                    });
-                    
-                    populateUserList();
+                    populateAdminFilterDropdowns();
                 } else {
                     adminPanel.classList.add('hidden');
                     adminNav.classList.add('hidden');
                     adminCounters.classList.add('hidden');
-                    userManagementSection.classList.add('hidden');
                 }
-
-                setupAppForUser();
+                listenForCaseUpdates();
             } else {
                 loginError.classList.remove('hidden');
             }
@@ -1038,107 +536,205 @@
             if (unsubscribeFromCases) unsubscribeFromCases();
             localCases = [];
             casesTableBody.innerHTML = '';
-            
             appPage.classList.add('hidden');
             loginPage.classList.remove('hidden');
-            adminPanel.classList.add('hidden');
-            adminNav.classList.add('hidden');
-            adminCounters.classList.add('hidden');
             userManagementSection.classList.add('hidden');
             loginForm.reset();
-            populateLoginDropdown();
         }
         
+        async function handleAddCase(e) {
+            e.preventDefault();
+            const initialNoteText = addCaseForm.initialNote.value.trim();
+            const newCase = {
+                caseNumber: addCaseForm.caseNumber.value || '',
+                volume: addCaseForm.volume.value || '',
+                division: addCaseForm.division.value || 'High Court Division',
+                partiesName: addCaseForm.partiesName.value || '',
+                judgmentDate: addCaseForm.judgmentDate.value || null,
+                status: 'Uploaded',
+                createdAt: new Date().toISOString(),
+                addedBy: currentLoggedInUser,
+                involvedUsers: [currentLoggedInUser],
+                notes: initialNoteText ? [{ text: initialNoteText, user: currentLoggedInUser, timestamp: new Date().toISOString() }] : []
+            };
+            try { await addDoc(casesCollectionRef, newCase); displayMessage("Case added successfully!"); addCaseForm.reset(); } 
+            catch (error) { console.error("Error adding document: ", error); displayMessage("Failed to add case.", "error"); }
+        }
+        
+        async function handleUpdateCase(e) {
+            e.preventDefault();
+            const docId = document.getElementById('edit-doc-id').value;
+            const updatedData = {
+                caseNumber: document.getElementById('edit-caseNumber').value || '',
+                volume: document.getElementById('edit-volume').value || '',
+                division: document.getElementById('edit-division').value,
+                partiesName: document.getElementById('edit-partiesName').value || '',
+                judgmentDate: document.getElementById('edit-judgmentDate').value || null,
+            };
+            try { await updateDoc(doc(casesCollectionRef, docId), updatedData); displayMessage("Case updated successfully!"); closeModal('edit-modal'); } 
+            catch (error) { console.error("Error updating case:", error); displayMessage("Failed to update case.", "error"); }
+        }
+
+        async function handleAssignCase(e) {
+            e.preventDefault();
+            const docId = document.getElementById('assign-doc-id').value;
+            const actionType = document.getElementById('assign-action-type').value;
+            const assignedUser = document.getElementById('assign-user').value;
+            if (!docId || !assignedUser) return;
+            let updateData;
+            if (actionType === 'assign-check') {
+                updateData = { status: 'Pending Check', assignedForCheck: assignedUser, involvedUsers: arrayUnion(assignedUser) };
+            } else {
+                updateData = { status: 'Pending Confirmation', assignedForConfirm: assignedUser, involvedUsers: arrayUnion(assignedUser) };
+            }
+            try { await updateDoc(doc(db, `artifacts/${appId}/public/data/cases`, docId), updateData); displayMessage(`Case assigned to ${assignedUser}`); closeModal('assign-modal'); } 
+            catch (error) { console.error("Error assigning case:", error); displayMessage("Failed to assign case.", "error"); }
+        }
+        
+        async function handleMarkAsChecked(docId) {
+            const updateData = { status: 'Checked', checkedBy: currentLoggedInUser, checkedAt: new Date().toISOString(), assignedForCheck: '' };
+            try { await updateDoc(doc(db, `artifacts/${appId}/public/data/cases`, docId), updateData); displayMessage('Case marked as checked!'); } 
+            catch(error) { console.error("Error marking as checked:", error); displayMessage("Operation failed.", "error"); }
+        }
+        
+        async function handleMarkAsConfirmed(docId) {
+            const updateData = { status: 'Confirmed', confirmedBy: currentLoggedInUser, confirmedAt: new Date().toISOString(), assignedForConfirm: '' };
+            try { await updateDoc(doc(db, `artifacts/${appId}/public/data/cases`, docId), updateData); displayMessage('Case marked as confirmed!'); } 
+            catch(error) { console.error("Error marking as confirmed:", error); displayMessage("Operation failed.", "error"); }
+        }
+
+        async function handleAddNote(e) {
+            e.preventDefault();
+            const docId = document.getElementById('note-doc-id').value;
+            const noteText = document.getElementById('note-text').value.trim();
+            if (!docId || !noteText) return;
+            const newNote = { text: noteText, user: currentLoggedInUser, timestamp: new Date().toISOString() };
+            try { await updateDoc(doc(db, `artifacts/${appId}/public/data/cases`, docId), { notes: arrayUnion(newNote) }); displayMessage('Note added successfully!'); closeModal('add-note-modal'); } 
+            catch (error) { console.error("Error adding note:", error); displayMessage("Failed to add note.", "error"); }
+        }
+
+        async function handleDeleteCase(docId) {
+            if (!docId) return;
+            try { await deleteDoc(doc(db, `artifacts/${appId}/public/data/cases`, docId)); displayMessage("Case deleted successfully!"); } 
+            catch (error) { console.error("Error deleting document: ", error); displayMessage("Failed to delete case.", "error"); }
+        }
+
         async function handleAddUser(e) {
             e.preventDefault();
-            const username = document.getElementById('new-username').value;
+            const username = document.getElementById('new-username').value.trim();
             const password = document.getElementById('new-password').value;
-            if (!username || !password) return;
-            
-            try {
-                await setDoc(doc(usersCollectionRef, username), { password });
-                displayMessage(`User ${username} added successfully!`, 'success');
-                document.getElementById('add-user-form').reset();
-            } catch(error) {
-                displayMessage('Failed to add user.', 'error');
-            }
+            if (!username || !password) return displayMessage('Username and password cannot be empty.', 'error');
+            try { await setDoc(doc(usersCollectionRef, username), { password }); displayMessage(`User ${username} added.`); document.getElementById('add-user-form').reset(); } 
+            catch(error) { displayMessage('Failed to add user.', 'error'); }
         }
         
         async function handleChangePassword(username) {
             const newPassword = document.getElementById(`pass-${username}`).value;
-            if (!username || !newPassword) {
-                displayMessage('New password cannot be empty.', 'error');
-                return;
-            }
-            
-            try {
-                await updateDoc(doc(usersCollectionRef, username), { password: newPassword });
-                displayMessage(`Password for ${username} updated!`, 'success');
-            } catch(error) {
-                displayMessage('Failed to change password.', 'error');
-            }
-        }
-        
-        function populateUserList() {
-            const userListContainer = document.getElementById('user-list-container');
-            if (!userListContainer) return;
-            userListContainer.innerHTML = ''; // Clear previous list
-
-            for (const username in localUsers) {
-                if (username === 'admin') continue; // Don't show admin in this list
-                const userDiv = document.createElement('div');
-                userDiv.className = 'grid grid-cols-3 gap-4 items-center';
-                userDiv.innerHTML = `
-                    <span class="font-medium col-span-1">${username}</span>
-                    <input type="password" id="pass-${username}" placeholder="New Password" class="col-span-1 block w-full px-3 py-1 border border-gray-300 rounded-md shadow-sm sm:text-sm">
-                    <button data-username="${username}" class="change-pass-btn col-span-1 py-1 px-3 text-sm font-medium text-white bg-indigo-500 rounded-md hover:bg-indigo-600">Change Password</button>
-                `;
-                userListContainer.appendChild(userDiv);
-            }
-        }
-        
-        function updateUserDisplays() {
-            populateLoginDropdown();
-            if (currentLoggedInUser === 'admin') {
-                populateUserList();
-            }
+            if (!username || !newPassword) return displayMessage('New password cannot be empty.', 'error');
+            try { await updateDoc(doc(usersCollectionRef, username), { password: newPassword }); displayMessage(`Password for ${username} updated!`); } 
+            catch(error) { displayMessage('Failed to change password.', 'error'); }
         }
 
+        // --- Modal Management ---
+        const modalPlaceholder = document.getElementById('modal-placeholder');
+        function closeModal(modalId) { const modal = document.getElementById(modalId); if(modal) modal.remove(); }
+
+        function openModal(modalId, content) {
+            closeModal(modalId); // Close any existing modal first
+            const modal = document.createElement('div');
+            modal.id = modalId;
+            modal.className = 'fixed inset-0 z-50 flex items-center justify-center modal-backdrop';
+            modal.innerHTML = content;
+            modalPlaceholder.appendChild(modal);
+        }
+
+        function openEditModal(docId) {
+            const caseToEdit = localCases.find(c => c.id === docId);
+            if (!caseToEdit) return;
+            openModal('edit-modal', `
+                <div class="bg-white rounded-lg shadow-xl p-6 m-4 max-w-2xl w-full">
+                    <form id="edit-case-form">
+                        <h2 class="text-xl font-semibold mb-4">Edit Case</h2>
+                        <input type="hidden" id="edit-doc-id" value="${docId}">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <input type="text" id="edit-caseNumber" value="${caseToEdit.caseNumber || ''}" required class="block w-full px-3 py-2 border rounded-md">
+                            <input type="text" id="edit-volume" value="${caseToEdit.volume || ''}" class="block w-full px-3 py-2 border rounded-md">
+                            <select id="edit-division" required class="block w-full px-3 py-2 bg-white border rounded-md">
+                                <option ${caseToEdit.division === 'High Court Division' ? 'selected' : ''}>High Court Division</option>
+                                <option ${caseToEdit.division === 'Appellate Division' ? 'selected' : ''}>Appellate Division</option>
+                            </select>
+                            <input type="date" id="edit-judgmentDate" value="${caseToEdit.judgmentDate || ''}" class="block w-full px-3 py-2 border rounded-md">
+                            <textarea id="edit-partiesName" required class="md:col-span-2 block w-full px-3 py-2 border rounded-md">${caseToEdit.partiesName || ''}</textarea>
+                        </div>
+                        <div class="mt-6 flex justify-end space-x-3">
+                            <button type="button" onclick="closeModal('edit-modal')" class="py-2 px-4 border rounded-md">Cancel</button>
+                            <button type="submit" class="py-2 px-4 border rounded-md text-white bg-indigo-600">Save Changes</button>
+                        </div>
+                    </form>
+                </div>`);
+            document.getElementById('edit-case-form').addEventListener('submit', handleUpdateCase);
+        }
+
+        function openAddNoteModal(docId) {
+            openModal('add-note-modal', `
+                 <div class="bg-white rounded-lg shadow-xl p-6 m-4 max-w-md w-full">
+                    <form id="add-note-form">
+                        <div class="flex justify-between items-center mb-4"><h2 class="text-xl font-semibold">Add a Note</h2><button type="button" onclick="closeModal('add-note-modal')" class="text-gray-500 text-2xl font-bold">&times;</button></div>
+                        <input type="hidden" id="note-doc-id" value="${docId}">
+                        <div><label for="note-text" class="block text-sm font-medium">Note</label><textarea id="note-text" rows="4" required class="mt-1 block w-full px-3 py-2 border rounded-md"></textarea></div>
+                        <div class="mt-6 flex justify-end space-x-3">
+                            <button type="button" onclick="closeModal('add-note-modal')" class="py-2 px-4 border rounded-md">Cancel</button>
+                            <button type="submit" class="py-2 px-4 border rounded-md text-white bg-indigo-600">Add Note</button>
+                        </div>
+                    </form>
+                </div>`);
+            document.getElementById('add-note-form').addEventListener('submit', handleAddNote);
+        }
+
+        function openAssignModal(docId, actionType) {
+            const userOptions = Object.keys(localUsers).filter(u => u !== 'admin').map(user => `<option value="${user}">${user}</option>`).join('');
+            openModal('assign-modal', `
+                <div class="bg-white rounded-lg shadow-xl p-6 m-4 max-w-md w-full">
+                    <form id="assign-case-form">
+                        <div class="flex justify-between items-center mb-4"><h2 class="text-xl font-semibold">${actionType === 'assign-check' ? 'Assign for Checking' : 'Assign for Confirmation'}</h2><button type="button" onclick="closeModal('assign-modal')" class="text-gray-500 text-2xl font-bold">&times;</button></div>
+                        <input type="hidden" id="assign-doc-id" value="${docId}"><input type="hidden" id="assign-action-type" value="${actionType}">
+                        <div><label for="assign-user" class="block text-sm font-medium">Assign to:</label><select id="assign-user" required class="mt-1 block w-full px-3 py-2 border rounded-md">${userOptions}</select></div>
+                        <div class="mt-6 flex justify-end space-x-3">
+                            <button type="button" onclick="closeModal('assign-modal')" class="py-2 px-4 border rounded-md">Cancel</button>
+                            <button type="submit" class="py-2 px-4 border rounded-md text-white bg-indigo-600">Assign</button>
+                        </div>
+                    </form>
+                </div>`);
+            document.getElementById('assign-case-form').addEventListener('submit', handleAssignCase);
+        }
 
         // --- Event Listeners ---
         document.addEventListener('DOMContentLoaded', initializeAppAndLogin);
         loginForm.addEventListener('submit', handleLogin);
         logoutBtn.addEventListener('click', handleLogout);
         addCaseForm.addEventListener('submit', handleAddCase);
-        assignCaseForm.addEventListener('submit', handleAssignCase);
-        addNoteForm.addEventListener('submit', handleAddNote);
-        editCaseForm.addEventListener('submit', handleUpdateCase);
-        closeAssignModalBtn.addEventListener('click', () => assignModal.classList.add('hidden'));
-        cancelAssignBtn.addEventListener('click', () => assignModal.classList.add('hidden'));
-        closeNoteModalBtn.addEventListener('click', () => addNoteModal.classList.add('hidden'));
-        cancelNoteBtn.addEventListener('click', () => addNoteModal.classList.add('hidden'));
-        cancelEditBtn.addEventListener('click', () => editModal.classList.add('hidden'));
         
         casesTableBody.addEventListener('click', (e) => {
-            const targetButton = e.target.closest('button');
-            if (!targetButton) return;
+            const button = e.target.closest('button');
+            if (!button) return;
+            const docId = button.dataset.id;
+            if (button.classList.contains('delete-btn') && confirm('Are you sure you want to delete this case?')) handleDeleteCase(docId);
+            if (button.classList.contains('assign-btn')) openAssignModal(docId, button.dataset.action);
+            if (button.classList.contains('mark-checked-btn')) handleMarkAsChecked(docId);
+            if (button.classList.contains('mark-confirmed-btn')) handleMarkAsConfirmed(docId);
+            if (button.classList.contains('edit-btn')) openEditModal(docId);
+            if (button.classList.contains('add-note-btn')) openAddNoteModal(docId);
+        });
 
-            const docId = targetButton.dataset.id;
-            if (targetButton.classList.contains('delete-btn')) {
-                if(confirm('Are you sure you want to delete this case?')) {
-                    handleDeleteCase(docId);
-                }
-            } else if (targetButton.classList.contains('assign-btn')) {
-                openAssignModal(docId, targetButton.dataset.action);
-            } else if (targetButton.classList.contains('mark-checked-btn')) {
-                handleMarkAsChecked(docId);
-            } else if (targetButton.classList.contains('mark-confirmed-btn')) {
-                handleMarkAsConfirmed(docId);
-            } else if (targetButton.classList.contains('edit-btn')) {
-                openEditModal(docId);
-            } else if (targetButton.classList.contains('add-note-btn')) {
-                openAddNoteModal(docId);
-            }
+        toggleUserManagementBtn.addEventListener('click', () => userManagementSection.classList.toggle('hidden'));
+        document.getElementById('add-user-form').addEventListener('submit', handleAddUser);
+        document.getElementById('user-list-container').addEventListener('click', (e) => {
+            if (e.target.classList.contains('change-pass-btn')) handleChangePassword(e.target.dataset.username);
+        });
+        document.querySelectorAll('.filter-input').forEach(input => input.addEventListener('input', applyAdminFilters));
+        document.getElementById('reset-filters-btn').addEventListener('click', () => {
+            document.getElementById('filter-container').querySelectorAll('input, select').forEach(el => el.value = '');
+            applyAdminFilters();
         });
 
     </script>
