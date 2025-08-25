@@ -640,12 +640,11 @@
     <script type="module">
         // Firebase Imports
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-        import { getAnalytics } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-analytics.js";
-        import { getAuth, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
         import { getFirestore, collection, addDoc, onSnapshot, doc, updateDoc, deleteDoc, setLogLevel, query, where, arrayUnion, getDoc, setDoc, writeBatch } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
         // --- Firebase Configuration and Initialization ---
-        // Your web app's Firebase configuration
+        // This setup uses your provided config as a fallback, but prioritizes environment variables for deployment.
         const firebaseConfig = {
           apiKey: "AIzaSyAxSJl56RmG9-Mqe4to_VwqLz_5jsnahf8",
           authDomain: "bld-case-manager.firebaseapp.com",
@@ -655,16 +654,12 @@
           appId: "1:648706777616:web:e06751b348f59465a8a095",
           measurementId: "G-H4L7JNB50E"
         };
+        const finalFirebaseConfig = typeof __firebase_config__ !== 'undefined' ? JSON.parse(__firebase_config__) : firebaseConfig;
+        const initialAuthToken = typeof __initial_auth_token__ !== 'undefined' ? __initial_auth_token__ : undefined;
+        const appId = finalFirebaseConfig.appId;
 
-        // Initialize Firebase
-        const app = initializeApp(firebaseConfig);
-        const analytics = getAnalytics(app);
-        const auth = getAuth(app);
-        const db = getFirestore(app);
-        const appId = firebaseConfig.appId; // Use appId from your config
 
-        // --- Global Variables ---
-        let userId, casesCollectionRef, usersCollectionRef, notificationsCollectionRef, tasksCollectionRef;
+        let app, auth, db, userId, casesCollectionRef, usersCollectionRef, notificationsCollectionRef, tasksCollectionRef;
         let unsubscribeFromCases = null;
         let unsubscribeFromDirectNotifications = null;
         let unsubscribeFromBroadcastNotifications = null;
@@ -800,6 +795,9 @@
 
         async function initializeAppAndLogin() {
             try {
+                app = initializeApp(finalFirebaseConfig);
+                db = getFirestore(app);
+                auth = getAuth(app);
                 setLogLevel('debug');
                 
                 await authenticateUser(); // Ensure we are authenticated before any DB calls
@@ -865,12 +863,19 @@
                         resolve(user);
                     } else {
                          try {
-                            const userCredential = await signInAnonymously(auth);
-                            userId = userCredential.user.uid;
-                            console.log("Signed in anonymously with UID:", userId);
-                            resolve(userCredential.user);
+                            if (initialAuthToken) {
+                                const userCredential = await signInWithCustomToken(auth, initialAuthToken);
+                                userId = userCredential.user.uid;
+                                console.log("Signed in with custom token UID:", userId);
+                                resolve(userCredential.user);
+                            } else {
+                                const userCredential = await signInAnonymously(auth);
+                                userId = userCredential.user.uid;
+                                console.log("Signed in anonymously with UID:", userId);
+                                resolve(userCredential.user);
+                            }
                         } catch (error) {
-                             console.error("Anonymous authentication failed:", error);
+                             console.error("Authentication failed:", error);
                              reject(error);
                         }
                     }
@@ -1094,8 +1099,11 @@
                 // This will trigger a re-render of tasks with updated progress
                 if (currentLoggedInUser === 'admin') {
                     renderAllTasksForAdmin();
+                    if (adminViewingAsUser) {
+                        renderTasksForUser(adminViewingAsUser);
+                    }
                 } else {
-                    renderTasksForUser();
+                    renderTasksForUser(currentLoggedInUser);
                 }
 
                 if (currentLoggedInUser === 'admin') {
@@ -1432,6 +1440,25 @@
             document.getElementById('admin-stat-pending-check').textContent = pendingCheckCount;
             document.getElementById('admin-stat-pending-confirm').textContent = pendingConfirmCount;
         }
+        
+        function sanitizeCsvField(field) {
+            const strField = String(field || '').replace(/"/g, '""');
+            return `"${strField}"`;
+        }
+
+        function formatBdtDateTime(isoString) {
+            if (!isoString) {
+                return { date: "", time: "" };
+            }
+            try {
+                const dateObj = new Date(isoString);
+                const date = dateObj.toLocaleDateString('en-CA', { timeZone: 'Asia/Dhaka' }); // YYYY-MM-DD format
+                const time = dateObj.toLocaleTimeString('en-US', { timeZone: 'Asia/Dhaka', hour12: true }); // HH:MM:SS AM/PM format
+                return { date, time };
+            } catch (e) {
+                return { date: "", time: "" }; // Return empty if the date string is invalid
+            }
+        }
 
         function downloadAdminCSV() {
             const casesToExport = getAdminFilteredCases();
@@ -1441,23 +1468,19 @@
             }
             
             let csvContent = "data:text/csv;charset=utf-8,";
-            const headers = ["Case Number", "Party Name", "Volume", "Division", "Status", "Added By", "Added At", "Checked By", "Checked At", "Confirmed By", "Confirmed At"];
+            const headers = ["Case Number", "Party Name", "Volume", "Division", "Status", "Added By", "Added Date", "Added Time", "Checked By", "Checked Date", "Checked Time", "Confirmed By", "Confirmed Date", "Confirmed Time"];
             csvContent += headers.join(",") + "\r\n";
 
             casesToExport.forEach(c => {
+                const added = formatBdtDateTime(c.createdAt);
+                const checked = formatBdtDateTime(c.checkedAt);
+                const confirmed = formatBdtDateTime(c.confirmedAt);
                 const rowData = [
-                    c.caseNumber || "",
-                    c.partyName || "",
-                    c.volume || "",
-                    c.division || "",
-                    c.status || "",
-                    c.addedBy || "",
-                    c.createdAt || "",
-                    c.checkedBy || "",
-                    c.checkedAt || "",
-                    c.confirmedBy || "",
-                    c.confirmedAt || ""
-                ].map(field => `"${String(field).replace(/"/g, '""')}"`); // Ensure field is string and handle quotes
+                    c.caseNumber, c.partyName, c.volume, c.division, c.status, 
+                    c.addedBy, added.date, added.time, 
+                    c.checkedBy, checked.date, checked.time,
+                    c.confirmedBy, confirmed.date, confirmed.time
+                ].map(sanitizeCsvField);
                 csvContent += rowData.join(",") + "\r\n";
             });
 
@@ -1739,8 +1762,8 @@
             const noStatusFilter = !showAdded && !showChecked && !showConfirmed;
 
             let csvContent = "data:text/csv;charset=utf-8,";
-            const headers = ["Case Number", "Party Name", "Volume", "Division", "Status", "Action", "Date of Action"];
-            csvContent += headers.join(",") + "\r\n";
+            const headers = ["Case Number", "Party Name", "Volume", "Division", "Status", "Action", "Date", "Time"];
+            csvContent += headers.map(sanitizeCsvField).join(",") + "\r\n";
             
             let rowsAdded = 0;
 
@@ -1749,25 +1772,27 @@
                 const wasCheckedInRange = c.checkedBy === userToReport && c.checkedAt && new Date(c.checkedAt) >= startDate && new Date(c.checkedAt) <= endDate;
                 const wasConfirmedInRange = c.confirmedBy === userToReport && c.confirmedAt && new Date(c.confirmedAt) >= startDate && new Date(c.confirmedAt) <= endDate;
 
-                // If no filter is active, include all actions in range. Otherwise, check active filters.
                 if (noStatusFilter || showAdded) {
                     if (wasAddedInRange) {
-                        const row = [c.caseNumber, c.partyName, c.volume, c.division, c.status, "Added", c.createdAt].join(",");
-                        csvContent += row + "\r\n";
+                        const added = formatBdtDateTime(c.createdAt);
+                        const rowData = [c.caseNumber, c.partyName, c.volume, c.division, c.status, "Added", added.date, added.time].map(sanitizeCsvField);
+                        csvContent += rowData.join(",") + "\r\n";
                         rowsAdded++;
                     }
                 }
                 if (noStatusFilter || showChecked) {
                      if (wasCheckedInRange) {
-                        const row = [c.caseNumber, c.partyName, c.volume, c.division, c.status, "Checked", c.checkedAt].join(",");
-                        csvContent += row + "\r\n";
+                        const checked = formatBdtDateTime(c.checkedAt);
+                        const rowData = [c.caseNumber, c.partyName, c.volume, c.division, c.status, "Checked", checked.date, checked.time].map(sanitizeCsvField);
+                        csvContent += rowData.join(",") + "\r\n";
                         rowsAdded++;
                     }
                 }
                 if (noStatusFilter || showConfirmed) {
                     if (wasConfirmedInRange) {
-                        const row = [c.caseNumber, c.partyName, c.volume, c.division, c.status, "Confirmed", c.confirmedAt].join(",");
-                        csvContent += row + "\r\n";
+                        const confirmed = formatBdtDateTime(c.confirmedAt);
+                        const rowData = [c.caseNumber, c.partyName, c.volume, c.division, c.status, "Confirmed", confirmed.date, confirmed.time].map(sanitizeCsvField);
+                        csvContent += rowData.join(",") + "\r\n";
                         rowsAdded++;
                     }
                 }
@@ -1974,8 +1999,11 @@
                 localTasks = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
                 if (currentLoggedInUser === 'admin') {
                     renderAllTasksForAdmin();
+                    if (adminViewingAsUser) {
+                        renderTasksForUser(adminViewingAsUser);
+                    }
                 } else {
-                    renderTasksForUser();
+                    renderTasksForUser(currentLoggedInUser);
                 }
             });
         }
@@ -2099,8 +2127,8 @@
             });
         }
 
-        function renderTasksForUser() {
-            const userTasks = localTasks.filter(t => t.assignedTo === currentLoggedInUser);
+        function renderTasksForUser(username) {
+            const userTasks = localTasks.filter(t => t.assignedTo === username);
             myTasksContainer.innerHTML = '';
             if (userTasks.length === 0) {
                 myTasksContainer.innerHTML = `<p class="text-center text-gray-500 dark:text-gray-400">You have no assigned tasks.</p>`;
@@ -2149,7 +2177,8 @@
                 task.notes.forEach((note, index) => {
                     const noteEl = document.createElement('div');
                     noteEl.className = 'text-sm p-2 rounded-md border';
-                    noteEl.classList.add(note.user === 'admin' ? 'bg-blue-50 dark:bg-blue-900/20 dark:border-blue-800' : 'bg-green-50 dark:bg-green-900/20 dark:border-green-800');
+                    const classesToAdd = note.user === 'admin' ? 'bg-blue-50 dark:bg-blue-900/20 dark:border-blue-800' : 'bg-green-50 dark:bg-green-900/20 dark:border-green-800';
+                    classesToAdd.split(' ').forEach(cls => noteEl.classList.add(cls));
                     
                     let editButton = '';
                     if (note.user === currentLoggedInUser) {
